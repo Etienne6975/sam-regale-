@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#1A241E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Le Maraîcher">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<title>Administration | Le Maraîcher</title>
+<link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/css/leaflet.css">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin">
+
+<header class="admin-bar" id="bar" hidden>
+  <div class="wrap admin-bar-in">
+    <span class="brand">Administration</span>
+    <div class="admin-bar-right">
+      <span class="who" id="who"></span>
+      <button class="btn btn-ghost btn-sm" id="install-app" type="button" hidden>Installer l’application</button>
+      <a class="btn btn-light btn-sm" href="/" target="_blank" rel="noopener">Voir le site</a>
+      <button class="btn btn-ghost btn-sm" id="logout" type="button">Se déconnecter</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap admin-main">
+
+  <!-- Connexion -->
+  <section id="login" class="login" hidden>
+    <div class="login-card">
+      <a class="brand-wrap login-brand" href="/">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        </span>
+        <span class="brand">Le Maraîcher</span>
+      </a>
+      <h1>Espace administrateur</h1>
+      <p class="muted">Connectez-vous pour gérer vos produits, vos points de vente, vos textes et les messages reçus.</p>
+      <form id="login-form" class="form" novalidate>
+        <div class="field"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username" required autofocus></div>
+        <div class="field"><label for="password">Mot de passe</label>
+          <div class="pw">
+            <input id="password" type="password" autocomplete="current-password" required>
+            <button type="button" class="pw-toggle" id="pw-toggle" aria-controls="password" aria-pressed="false">Afficher</button>
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit" id="login-btn">Se connecter</button>
+        <p class="form-status err" id="login-error" role="alert"></p>
+      </form>
+      <a class="login-back" href="/">Retour au site</a>
+    </div>
+  </section>
+
+  <!-- Application -->
+  <section id="app" hidden>
+    <div class="tabs" role="tablist">
+      <button class="tab active" type="button" role="tab" data-tab="produits" aria-selected="true">Produits</button>
+      <button class="tab" type="button" role="tab" data-tab="points" aria-selected="false">Points de vente</button>
+      <button class="tab" type="button" role="tab" data-tab="calendrier" aria-selected="false">Calendrier</button>
+      <button class="tab" type="button" role="tab" data-tab="recettes" aria-selected="false">Recettes</button>
+      <button class="tab" type="button" role="tab" data-tab="galerie" aria-selected="false">Galerie</button>
+      <button class="tab" type="button" role="tab" data-tab="textes" aria-selected="false">Textes &amp; photos</button>
+      <button class="tab" type="button" role="tab" data-tab="messages" aria-selected="false">
+        Messages <span id="unread-badge" class="tab-badge" hidden>0</span>
+      </button>
+    </div>
+
+    <div id="tab-produits" class="panel-tab">
+      <p class="muted">Le bouton <strong>Disponible</strong> met à jour le site immédiatement. Pour le reste, cliquez sur « Enregistrer ».</p>
+
+      <details class="add-box" id="add-box">
+        <summary>+ Ajouter un produit</summary>
+        <form id="add-form" class="add-form">
+          <div class="field"><label for="a-nom">Nom *</label><input id="a-nom" type="text" required maxlength="80" placeholder="Ex : Tomates anciennes"></div>
+          <div class="field"><label for="a-cat">Catégorie</label><select id="a-cat"></select></div>
+          <div class="field"><label for="a-prix">Prix (€)</label><input id="a-prix" type="text" inputmode="decimal" placeholder="3,50"></div>
+          <div class="field"><label for="a-unite">Unité</label><select id="a-unite"></select></div>
+          <div class="field span-2"><label for="a-desc">Description</label><textarea id="a-desc" rows="2" maxlength="300" placeholder="Ex : variété ancienne, goût sucré…"></textarea></div>
+          <div class="field wide">
+            <label for="a-photo">Photo</label>
+            <div class="add-photo-wrap">
+              <div class="thumb empty" id="a-photo-preview"></div>
+              <div style="flex:1;min-width:200px;">
+                <input id="a-photo" type="file" accept="image/*">
+                <p class="muted" style="margin:6px 0 0;font-size:.82rem;">Optimisée automatiquement en JPG avant l'envoi.</p>
+              </div>
+            </div>
+          </div>
+          <label class="check span-2"><input id="a-dispo" type="checkbox" checked> Disponible dès maintenant sur le site</label>
+          <button class="btn btn-primary" type="submit" id="a-submit">Ajouter le produit</button>
+        </form>
+      </details>
+
+      <div id="product-list" class="plist"></div>
+    </div>
+
+    <div id="tab-points" class="panel-tab" hidden>
+      <p class="muted">Ces lieux apparaissent sur la carte de la page « Marchés &amp; horaires ». Commencez à écrire l'adresse : des suggestions apparaissent, choisissez la bonne et le point est placé automatiquement. Vous pouvez ensuite l'ajuster d'un clic sur la mini-carte. Aucune coordonnée à saisir.</p>
+      <details class="add-box" id="add-spot-box">
+        <summary>+ Ajouter un point de vente</summary>
+        <form id="add-spot-form" class="add-form">
+          <div class="field"><label for="s-nom">Nom *</label><input id="s-nom" type="text" required maxlength="80" placeholder="Marché de la Vieille Ville"></div>
+          <div class="field span-2"><label for="s-adr">Adresse</label><input id="s-adr" type="text" maxlength="160" placeholder="Commencez à écrire : rue, place, ville…"></div>
+          <div class="field wide"><label for="s-hor">Jours et horaires</label><input id="s-hor" type="text" maxlength="100" placeholder="Mardi · 7h à 13h"></div>
+          <button class="btn btn-primary" type="submit" id="s-submit">Ajouter et localiser</button>
+        </form>
+      </details>
+      <div id="spot-list" class="plist"></div>
+    </div>
+
+    <div id="tab-calendrier" class="panel-tab" hidden>
+      <p class="muted">Cochez les mois où chaque produit est <strong>de saison</strong>. Le tableau s'affiche sur la page « Nos récoltes » et met en avant le mois en cours.</p>
+      <details class="add-box" id="add-season-box">
+        <summary>+ Ajouter un produit au calendrier</summary>
+        <form id="add-season-form" class="add-form">
+          <div class="field span-2"><label for="c-nom">Nom *</label><input id="c-nom" type="text" required maxlength="60" placeholder="Ex : Poireaux"></div>
+          <div class="field wide"><label>Mois de saison</label><div id="c-months"></div></div>
+          <button class="btn btn-primary" type="submit" id="c-submit">Ajouter</button>
+        </form>
+      </details>
+      <div id="season-list" class="plist"></div>
+    </div>
+
+    <div id="tab-recettes" class="panel-tab" hidden>
+      <p class="muted">Les recettes publiées apparaissent sur la page « Recettes ». Indiquez les mois pour qu'elles soient mises en avant « de saison » (vide = toute l'année). Décochez <strong>Publiée</strong> pour garder un brouillon.</p>
+      <details class="add-box" id="add-recipe-box">
+        <summary>+ Ajouter une recette</summary>
+        <form id="add-recipe-form" class="add-form">
+          <div class="field span-2"><label for="r-titre">Titre *</label><input id="r-titre" type="text" required maxlength="120" placeholder="Ex : Gratin de courge"></div>
+          <div class="field"><label for="r-duree">Durée (minutes)</label><input id="r-duree" type="text" inputmode="numeric" placeholder="30"></div>
+          <div class="field"><label for="r-pers">Personnes</label><input id="r-pers" type="text" inputmode="numeric" placeholder="4"></div>
+          <div class="field wide"><label for="r-desc">Description courte</label><textarea id="r-desc" rows="2" maxlength="400" placeholder="Une phrase pour donner envie"></textarea></div>
+          <div class="field span-2"><label for="r-ing">Ingrédients <span class="muted">(un par ligne)</span></label><textarea id="r-ing" rows="6" maxlength="3000" placeholder="3 poireaux&#10;2 pommes de terre&#10;…"></textarea></div>
+          <div class="field span-2"><label for="r-etapes">Préparation <span class="muted">(une étape par ligne)</span></label><textarea id="r-etapes" rows="6" maxlength="6000" placeholder="Éplucher les légumes.&#10;Faire revenir…"></textarea></div>
+          <div class="field wide"><label>Saison <span class="muted">(vide = toute l'année)</span></label><div id="r-months"></div></div>
+          <div class="field wide">
+            <label for="r-photo">Photo</label>
+            <div class="add-photo-wrap">
+              <div class="thumb empty" id="r-photo-preview"></div>
+              <div style="flex:1;min-width:200px;"><input id="r-photo" type="file" accept="image/*"></div>
+            </div>
+          </div>
+          <label class="check span-2"><input id="r-pub" type="checkbox" checked> Publiée sur le site</label>
+          <button class="btn btn-primary" type="submit" id="r-submit">Ajouter la recette</button>
+        </form>
+      </details>
+      <div id="recipe-list" class="plist"></div>
+    </div>
+
+    <div id="tab-galerie" class="panel-tab" hidden>
+      <p class="muted">Ces photos s'affichent dans la section « En images » de la page <strong>Qui sommes-nous</strong>. Vous pouvez en choisir <strong>plusieurs d'un coup</strong> ; elles sont réduites automatiquement. Les flèches changent l'ordre, la légende s'enregistre toute seule.</p>
+      <div class="gal-add">
+        <input id="g-files" type="file" accept="image/*" multiple hidden>
+        <button type="button" class="btn btn-primary" id="g-add">+ Ajouter des photos</button>
+        <span class="muted" id="g-status" role="status"></span>
+      </div>
+      <div id="gallery-list" class="gal-admin"></div>
+    </div>
+
+    <div id="tab-textes" class="panel-tab" hidden>
+      <p class="muted">Modifiez les paragraphes, le bandeau d'annonce et les photos du site. Les changements apparaissent dès l'enregistrement. Astuce : dans le titre de l'accueil, entourez un mot d'astérisques (par exemple *de saison*) pour qu’il soit mis en italique.</p>
+      <div id="texts"></div>
+    </div>
+
+    <div id="tab-messages" class="panel-tab" hidden>
+      <p class="muted">Retrouvez ici tous les messages envoyés depuis la page Contact (réservations, questions, demandes professionnelles).</p>
+      <div id="messages-list" class="msg-list"></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/js/config.js"></script>
+<script src="/js/admin.js"></script>
+<script defer src="/js/pwa.js"></script>
+</body>
+</html>

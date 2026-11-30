@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /admin
+
+Sitemap: https://spectacular-griffin-b61a75.netlify.app/sitemap.xml

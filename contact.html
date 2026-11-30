@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr" class="c-pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Maraîcher | Contacter votre maraîcher à Loudun</title>
+<meta name="description" content="Une question, un panier à réserver avant le marché ? Écrivez ou appelez votre maraîcher de Trepeaux, près de Loudun.">
+<link rel="canonical" href="https://spectacular-griffin-b61a75.netlify.app/contact">
+<meta name="theme-color" content="#23472E">
+<meta property="og:site_name" content="Le Maraîcher">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spectacular-griffin-b61a75.netlify.app/contact">
+<meta property="og:title" content="Le Maraîcher | Contacter votre maraîcher à Loudun">
+<meta property="og:description" content="Une question, un panier à réserver avant le marché ? Écrivez ou appelez votre maraîcher de Trepeaux, près de Loudun.">
+<meta property="og:image" content="https://spectacular-griffin-b61a75.netlify.app/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Parcelles de légumes de saison et cagettes récoltées à la ferme">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Le Maraîcher | Contacter votre maraîcher à Loudun">
+<meta name="twitter:description" content="Une question, un panier à réserver avant le marché ? Écrivez ou appelez votre maraîcher de Trepeaux, près de Loudun.">
+<meta name="twitter:image" content="https://spectacular-griffin-b61a75.netlify.app/images/og-image.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2323472E'/%3E%3Cpath d='M32 50V30M32 30c0-9 6-15 15-16 0 9-6 16-15 16zM32 36c0-7-5-12-13-13 0 7 5 13 13 13z' fill='none' stroke='%23F9F5EC' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<noscript><style>.c-pending [data-c],.c-pending [data-c-lines],.c-pending [data-c-hours]{opacity:1!important}</style></noscript>
+</head>
+<body data-page-suffix="Contacter votre maraîcher à Loudun">
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="announcement" data-if="bandeau_annonce" hidden>
+  <div class="wrap"><span class="announcement-in" data-c="bandeau_annonce"></span></div>
+</div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand-wrap" href="/">
+      <span class="brand" data-c="site_nom">Le Maraîcher</span>
+    </a>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav aria-label="Navigation principale">
+    <ul class="menu" id="menu">
+      <li><a href="/">Accueil</a></li>
+      <li><a href="/recoltes">Nos récoltes</a></li>
+      <li><a href="/qui-sommes-nous">Qui sommes-nous</a></li>
+      <li><a href="/marches">Marchés &amp; horaires</a></li>
+      <li><a href="/recettes">Recettes</a></li>
+      <li><a href="/contact" aria-current="page">Contact</a></li>
+    </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+  <section class="page-head">
+    <div class="wrap">
+      <h1 data-c="contact_titre">Nous contacter</h1>
+      <p class="lead" data-c="contact_intro">Une question sur nos produits ou envie de passer une commande spécifique&nbsp;? Écrivez-nous.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap contact-grid">
+      <form class="form" id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact">
+        <input type="hidden" name="objet" id="objet" value="Question générale">
+        <p class="hp"><label>Ne pas remplir : <input name="bot-field" id="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="form-row">
+          <div class="field"><label for="nom">Votre nom *</label><input id="nom" name="nom" type="text" autocomplete="name" required placeholder="Ex : Marie Dupont"></div>
+          <div class="field"><label for="email">Votre adresse email *</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="marie@exemple.fr"></div>
+        </div>
+        <div class="field"><label for="telephone">Téléphone (facultatif)</label><input id="telephone" name="telephone" type="tel" autocomplete="tel" placeholder="06 00 00 00 00"></div>
+        <div class="resa-recap" id="resa-recap" hidden>
+          <div class="resa-head">
+            <h2 id="reservation">Ma réservation</h2>
+            <button type="button" class="resa-clear" id="resa-clear">Tout retirer</button>
+          </div>
+          <ul class="resa-list" id="resa-list"></ul>
+          <p class="resa-total" id="resa-total" hidden></p>
+          <div class="field"><label for="retrait">Marché ou jour de retrait souhaité</label><input id="retrait" type="text" maxlength="120" placeholder="Ex&nbsp;: marché du samedi matin"></div>
+          <p class="resa-note">Ceci est une demande&nbsp;: aucun paiement en ligne. Nous vous confirmons la disponibilité par retour.</p>
+        </div>
+        <div class="field"><label for="message">Votre message *</label><textarea id="message" name="message" required placeholder="Votre question, ou les légumes et quantités souhaités…"></textarea></div>
+        <button class="btn btn-primary" type="submit">Envoyer le message</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+      <aside class="info">
+        <h3>Nous trouver</h3>
+        <div class="info-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <p data-c="contact_ville">Loudun et ses environs</p>
+        </div>
+        <div class="info-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <p><a data-c-tel="contact_telephone" href="tel:0600000000">06 00 00 00 00</a></p>
+        </div>
+        <div class="info-row" data-if="contact_email" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <p><a data-c-mail="contact_email" href="#"></a></p>
+        </div>
+        <div class="info-links">
+          <a class="link-arrow" href="/recoltes">Voir nos récoltes de la semaine</a>
+          <a class="link-arrow" href="/marches">Voir nos marchés et horaires</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <p class="foot-brand" data-c="site_nom">Le Maraîcher</p>
+      <p data-c="footer_slogan">Légumes de saison</p>
+    </div>
+    <div>
+      <p class="foot-title">Nous joindre</p>
+      <p data-c="contact_ville">Loudun et ses environs</p>
+      <p><a data-c-tel="contact_telephone" href="tel:0600000000">06 00 00 00 00</a></p>
+      <p data-if="contact_email" hidden><a data-c-mail="contact_email" href="#"></a></p>
+    </div>
+    <div>
+      <p class="foot-title">Navigation</p>
+      <ul class="foot-nav">
+        <li><a href="/recoltes">Nos récoltes</a></li>
+        <li><a href="/qui-sommes-nous">Qui sommes-nous</a></li>
+        <li><a href="/marches">Marchés &amp; horaires</a></li>
+        <li><a href="/recettes">Recettes</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+    <p class="copy">© <span data-year>2026</span> <span data-c="site_nom">Le Maraîcher</span>. Tous droits réservés. · <a href="/mentions-legales">Mentions légales &amp; confidentialité</a></p>
+  </div>
+</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="/js/config.js"></script>
+<script defer src="/js/site.js"></script>
+</body>
+</html>

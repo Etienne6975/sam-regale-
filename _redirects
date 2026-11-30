@@ -1,0 +1,11 @@
+# Adresse de "réveil" : Netlify interroge Supabase côté serveur (1 ligne de la table produits).
+/ping  https://viegmnlexnyznxuiuqra.supabase.co/rest/v1/legumes?select=id&limit=1&apikey=sb_publishable_3J7V_1B5kS1cV7phBNMKjg_i4EcxRrb  200
+
+# Ancienne adresse de la page « Le Domaine » devenue « Qui sommes-nous »
+/exploitation  /qui-sommes-nous  301
+/exploitation.html  /qui-sommes-nous  301
+
+# Fichiers techniques du projet : jamais accessibles au public (page 403)
+/supabase-migration.sql      /403.html  403!
+/supabase-migration-v2_7.sql /403.html  403!
+/README.md                   /403.html  403!

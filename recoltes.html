@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr" class="c-pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Maraîcher | Nos légumes de saison à Loudun</title>
+<meta name="description" content="Les légumes de saison récoltés cette semaine par votre maraîcher à Trepeaux, près de Loudun. Vente au marché et à la ferme.">
+<link rel="canonical" href="https://spectacular-griffin-b61a75.netlify.app/recoltes">
+<meta name="theme-color" content="#23472E">
+<meta property="og:site_name" content="Le Maraîcher">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spectacular-griffin-b61a75.netlify.app/recoltes">
+<meta property="og:title" content="Le Maraîcher | Nos légumes de saison à Loudun">
+<meta property="og:description" content="Les légumes de saison récoltés cette semaine par votre maraîcher à Trepeaux, près de Loudun. Vente au marché et à la ferme.">
+<meta property="og:image" content="https://spectacular-griffin-b61a75.netlify.app/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Parcelles de légumes de saison et cagettes récoltées à la ferme">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Le Maraîcher | Nos légumes de saison à Loudun">
+<meta name="twitter:description" content="Les légumes de saison récoltés cette semaine par votre maraîcher à Trepeaux, près de Loudun. Vente au marché et à la ferme.">
+<meta name="twitter:image" content="https://spectacular-griffin-b61a75.netlify.app/images/og-image.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2323472E'/%3E%3Cpath d='M32 50V30M32 30c0-9 6-15 15-16 0 9-6 16-15 16zM32 36c0-7-5-12-13-13 0 7 5 13 13 13z' fill='none' stroke='%23F9F5EC' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<noscript><style>.c-pending [data-c],.c-pending [data-c-lines],.c-pending [data-c-hours]{opacity:1!important}</style></noscript>
+</head>
+<body data-page-suffix="Nos légumes de saison à Loudun">
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="announcement" data-if="bandeau_annonce" hidden>
+  <div class="wrap"><span class="announcement-in" data-c="bandeau_annonce"></span></div>
+</div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand-wrap" href="/">
+      <span class="brand" data-c="site_nom">Le Maraîcher</span>
+    </a>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav aria-label="Navigation principale">
+    <ul class="menu" id="menu">
+      <li><a href="/">Accueil</a></li>
+      <li><a href="/recoltes" aria-current="page">Nos récoltes</a></li>
+      <li><a href="/qui-sommes-nous">Qui sommes-nous</a></li>
+      <li><a href="/marches">Marchés &amp; horaires</a></li>
+      <li><a href="/recettes">Recettes</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+  <section class="page-head">
+    <div class="wrap">
+      <h1 data-c="marches_produits_titre">En direct du marché ce matin</h1>
+      <p class="lead" data-c="marches_intro">Retrouvez-nous chaque semaine avec notre récolte du jour. Ajoutez les produits qui vous intéressent avec la quantité souhaitée, puis envoyez-nous une seule demande de réservation.</p>
+    </div>
+  </section>
+
+  <section class="section" data-products-section style="padding-top:36px">
+    <div class="wrap">
+      <div class="cat-filters" data-cat-filters role="tablist" aria-label="Filtrer par catégorie" hidden></div>
+      <div class="products" data-products></div>
+      <div class="empty-note" data-products-empty hidden><span data-c="marches_vide">L'inventaire est vide pour le moment.</span></div>
+      <div class="empty-note" data-products-error hidden>Impossible de charger les produits pour le moment. Réessayez dans un instant.</div>
+    </div>
+  </section>
+
+  <section class="section season-section" id="calendrier" data-season-section hidden>
+    <div class="wrap">
+      <h2 class="sec-h" data-c="calendrier_titre">Calendrier de saison</h2>
+      <p class="lead" style="color:var(--muted);max-width:62ch" data-c="calendrier_intro">Nous ne cultivons que ce que la saison permet. Voici, mois par mois, quand trouver chaque légume sur notre étal.</p>
+      <p class="season-now" data-season-now hidden></p>
+      <div class="season-scroll" tabindex="0" role="region" aria-label="Calendrier de saison (défilement horizontal)">
+        <table class="season" data-season-table></table>
+      </div>
+      <p class="season-legend"><span class="key on"></span> De saison <span class="key now"></span> Mois en cours</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+        <div>
+          <h2 style="font-size:clamp(1.45rem,2.6vw,1.95rem);margin-bottom:.25em">Envie de récupérer vos légumes cette semaine ?</h2>
+          <p style="margin:0;color:var(--muted)">Consultez nos jours de présence sur les marchés ou écrivez-nous pour réserver.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/marches">Voir nos marchés</a>
+          <a class="btn btn-ghost" href="/contact">Nous contacter</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <p class="foot-brand" data-c="site_nom">Le Maraîcher</p>
+      <p data-c="footer_slogan">Légumes de saison</p>
+    </div>
+    <div>
+      <p class="foot-title">Nous joindre</p>
+      <p data-c="contact_ville">Loudun et ses environs</p>
+      <p><a data-c-tel="contact_telephone" href="tel:0600000000">06 00 00 00 00</a></p>
+      <p data-if="contact_email" hidden><a data-c-mail="contact_email" href="#"></a></p>
+    </div>
+    <div>
+      <p class="foot-title">Navigation</p>
+      <ul class="foot-nav">
+        <li><a href="/recoltes">Nos récoltes</a></li>
+        <li><a href="/qui-sommes-nous">Qui sommes-nous</a></li>
+        <li><a href="/marches">Marchés &amp; horaires</a></li>
+        <li><a href="/recettes">Recettes</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+    <p class="copy">© <span data-year>2026</span> <span data-c="site_nom">Le Maraîcher</span>. Tous droits réservés. · <a href="/mentions-legales">Mentions légales &amp; confidentialité</a></p>
+  </div>
+</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="/js/config.js"></script>
+<script defer src="/js/site.js"></script>
+</body>
+</html>
